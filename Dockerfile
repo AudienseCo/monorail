@@ -9,6 +9,9 @@ COPY package.json package-lock.json /app/
 # Build the code
 RUN npm install
 
+# Set after install so devDependencies (mocha) stay available for monorail-test
+ENV NODE_ENV=production
+
 # Bundle monorail source
 COPY . /app/
 

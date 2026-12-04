@@ -5,9 +5,11 @@ const morgan  = require('morgan');
 const bodyParser = require('body-parser');
 const crypto = require('crypto');
 const logger = require('../../lib/logger');
+const createErrorHandler = require('../errorHandler');
 
 module.exports = function(eventEmitter, secret) {
   const app = express();
+  app.disable('x-powered-by');
 
   function signBlob(key, blob) {
     return 'sha1=' + crypto.createHmac('sha1', key).update(blob).digest('hex');
@@ -51,10 +53,12 @@ module.exports = function(eventEmitter, secret) {
     }
     catch (ex) {
       logger.error('ghwebook public endpoint error', ex, { payload: req.body.payload });
-      res.status(500).send(ex);
+      res.status(500).send('Internal Server Error');
     }
 
   });
+
+  app.use(createErrorHandler('public'));
 
   return app;
 };
