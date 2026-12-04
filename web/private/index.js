@@ -5,10 +5,12 @@ const morgan  = require('morgan');
 const bodyParser = require('body-parser');
 const config = require('../../config');
 const logger = require('../../lib/logger');
+const createErrorHandler = require('../errorHandler');
 
 
 module.exports = function(actions) {
   const app = express();
+  app.disable('x-powered-by');
 
   app.use(bodyParser.urlencoded({ extended: false }));
   app.use(bodyParser.json());
@@ -51,6 +53,8 @@ module.exports = function(actions) {
     });
 
   });
+
+  app.use(createErrorHandler('private'));
 
   return app;
 };
